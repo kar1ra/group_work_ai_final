@@ -1,102 +1,102 @@
-# План проекта: AI-репетитор по YouTube-лекциям
+# Project Plan: AI Tutor for YouTube Lectures
 
-## 1. Цель и проблема
-**Проблема:** студенты технических специальностей смотрят YouTube-лекции пассивно: теряют фокус, не могут задать вопрос, не получают практики.
+## 1. Goal and Problem
+**Problem:** STEM students watch YouTube lectures passively: they lose focus, cannot ask questions, and do not get hands-on practice.
 
-**Цель:** система, которая превращает видео в активное обучение: разбирает содержание, задаёт вопросы по ходу и проверяет понимание задачами.
+**Goal:** A system that turns video into active learning: breaks down the content, asks questions along the way, and tests understanding with practice problems.
 
-**Пользователь:** студенты IT и математических специальностей, русско- и англоязычные.
+**Target Users:** Russian- and English-speaking IT and Mathematics students.
 
-**Критерий успеха:** вопросы Tutor Agent релевантнее и глубже, чем у обычного ChatGPT, а задачи проверяются без математических ошибок.
+**Success Criterion:** The Tutor Agent's questions are more relevant and deeper than standard ChatGPT, and practice problems are verified without mathematical errors.
 
-## 2. Архитектура
+## 2. Architecture
 
 ```
-Тема → [Curriculum Agent] → список видео
-          ↓
-      Выбор видео → [Context Agent] → понятия, сложные моменты
-          ↓
-      [Tutor Agent] → 3 вопроса, ответы на вопросы студента
-          ↓
-      [Assessment Agent] → задача → проверка (SymPy) → XP
+Topic → [Curriculum Agent] → list of videos
+↓
+Video selection → [Context Agent] → key concepts, complex parts
+↓
+[Tutor Agent] → 3 questions, answers to student questions
+↓
+[Assessment Agent] → practice problem → verification (SymPy) → XP
 ```
 
-| Компонент | Что делает | Технологии |
+| Component | Function | Technologies |
 |---|---|---|
-| Curriculum Agent | Ищет видео по теме, фильтрует по субтитрам | YouTube Data API v3 |
-| Context Agent | Скачивает транскрипт, выделяет ключевое | youtube-transcript-api + LLM |
-| Tutor Agent | Генерирует вопросы, отвечает студенту | LLM (Gemini) |
-| Assessment Agent | Генерирует задачи, проверяет ответы кодом | LLM + SymPy |
-| Бэкенд | Объединяет агентов в API | FastAPI (Python) |
-| Фронтенд | Интерфейс в стиле BrainPath | Next.js + Tailwind |
+| Curriculum Agent | Searches videos by topic, filters by subtitles | YouTube Data API v3 |
+| Context Agent | Downloads transcript, extracts key points | youtube-transcript-api + LLM |
+| Tutor Agent | Generates questions, answers student queries | LLM (Gemini) |
+| Assessment Agent | Generates problems, verifies answers via code | LLM + SymPy |
+| Backend | Combines agents into an API | FastAPI (Python) |
+| Frontend | BrainPath-style interface | Next.js + Tailwind |
 
-**Ключевое решение:** LLM придумывает задачу и записывает ответ как выражение, а считает SymPy. Эталонный ответ хранится на сервере.
+**Key Design Decision:** The LLM creates the problem and writes the answer as a symbolic expression, while SymPy performs the actual calculation. The ground-truth answer is stored on the server.
 
-## 3. Роли
+## 3. Roles
 
-| Кто | Зона | Результат |
+| Who | Area | Deliverable |
 |---|---|---|
-| Карина | Бэкенд и агенты | API с эндпоинтами `/search`, `/context`, `/questions`, `/task`, `/check` |
-| Рабина | Фронтенд | Интерфейс: поиск, видео, вопросы, тест, XP |
-| Жансулу | Оценка и математика | Датасет, скрипты, таблица метрик, анализ ошибок |
+| Karina | Backend & Agents | API with `/search`, `/context`, `/questions`, `/task`, `/check` endpoints |
+| Rabina | Frontend | UI: search, video player, questions, quiz/problem, XP |
+| Zhansulu | Evaluation & Math | Dataset, evaluation scripts, metrics table, error analysis |
 
-## 4. Этапы
+## 4. Stages
 
-**Этап 0. Подготовка**
-- API-ключи (Gemini, YouTube), репозиторий на GitHub, `.env` в `.gitignore`.
-- Договориться о формате API (JSON-контракт), чтобы работать параллельно.
+**Stage 0. Preparation**
+- API keys (Gemini, YouTube), GitHub repository, `.env` in `.gitignore`.
+- Agree on the API format (JSON contract) to enable parallel development.
 
-**Этап 1. Ядро бэкенда** (основная часть готова)
-- Транскрипт, Context Agent, Tutor Agent, Assessment Agent.
-- Проверка каждого эндпоинта через `/docs`.
+**Stage 1. Core Backend** (core part completed)
+- Transcript fetching, Context Agent, Tutor Agent, Assessment Agent.
+- Testing each endpoint via `/docs`.
 
-**Этап 2. Curriculum Agent**
-- Эндпоинт `/search`: тема → видео с субтитрами на en/ru.
+**Stage 2. Curriculum Agent**
+- `/search` endpoint: topic → videos with EN/RU subtitles.
 
-**Этап 3. Фронтенд** (параллельно с этапами 1-2)
-- Сначала на заглушках, затем подключение к реальному API.
-- Экраны: главная, выбор видео, вопросы, задача, результат.
+**Stage 3. Frontend** (in parallel with Stages 1–2)
+- Start with mock data, then connect to the real API.
+- Screens: home, video selection, questions, practice problem, results.
 
-**Этап 4. Оценка**
-- Датасет 20-30 видео (CSV).
-- Сравнение вопросов Tutor и ChatGPT (слепая оценка 1-5).
-- Подсчёт error rate задач.
+**Stage 4. Evaluation**
+- Dataset of 20–30 videos (CSV).
+- Comparison of Tutor vs. ChatGPT questions (blind rating on a 1–5 scale).
+- Calculation of problem error rate.
 
-**Этап 5. Stretch goals** (если останется время)
-- XP, серии, достижения.
-- Двуязычный интерфейс (RU/EN).
+**Stage 5. Stretch Goals** (time permitting)
+- XP, streaks, achievements.
+- Bilingual interface (RU/EN).
 
-**Этап 6. Сдача**
-- Деплой или демо-видео.
-- Отчёт и презентация.
+**Stage 6. Submission**
+- Deployment or demo video.
+- Final report and presentation.
 
-## 5. Метрики
+## 5. Metrics
 
-| Метрика | Как считается |
+| Metric | How It Is Measured |
 |---|---|
-| Релевантность вопросов | Оценка 1-5, слепая, Tutor vs ChatGPT |
-| Глубина вопросов | Оценка 1-5 по тем же вопросам |
-| Доля вопросов с ошибкой | Ручная проверка, `math_ok` 0/1 |
-| Error rate задач | Расхождение ответа LLM и эталона SymPy |
-| Покрытие транскриптами | Доля видео из датасета, где транскрипт скачался |
+| Question Relevance | 1–5 blind rating, Tutor vs. ChatGPT |
+| Question Depth | 1–5 rating on the same set of questions |
+| Share of Questions with Errors | Manual check, `math_ok` (0/1) |
+| Problem Error Rate | Discrepancy between LLM answer and SymPy ground truth |
+| Transcript Coverage | Share of dataset videos with a successfully downloaded transcript |
 
-## 6. Риски и запасные варианты
+## 6. Risks and Fallbacks
 
-| Риск | Что делать |
+| Risk | Mitigation |
 |---|---|
-| Транскрипт недоступен | Брать другое видео, возможность вставить текст вручную |
-| YouTube блокирует облачные серверы | Показывать демо локально или в записи |
-| Модель ошибается в математике | Проверка SymPy, отдельная метрика для отчёта |
-| Устаревшие названия моделей | Название модели вынесено в одну константу `MODEL` |
-| Лимиты бесплатных ключей | Кэшировать ответы, не гонять лишние запросы |
-| Не хватит времени на всё | Приоритет: MVP-пайплайн, потом оценка, потом остальное |
+| Transcript unavailable | Pick another video; allow manual text input |
+| YouTube blocks cloud servers | Run the demo locally or show a screen recording |
+| Model makes math mistakes | SymPy verification; separate error metric for the report |
+| Outdated model names | Store the model name in a single `MODEL` constant |
+| Free API key rate limits | Cache responses; avoid redundant requests |
+| Running out of time | Priority: MVP pipeline first, then evaluation, then stretch goals |
 
-## 7. Что сдаём
-1. Работающий пайплайн (демо или ссылка).
-2. Репозиторий с кодом и README.
-3. Датасет и результаты оценки.
-4. Отчёт: проблема, архитектура, метрики, найденные ошибки, ограничения.
-5. Презентация.
+## 7. Deliverables
+1. Working pipeline (live demo or link).
+2. Code repository with a README.
+3. Dataset and evaluation results.
+4. Report: problem, architecture, metrics, identified errors, limitations.
+5. Presentation.
 
-## 8. Критерий готовности MVP
-Пользователь вводит тему, видит видео, получает 3 вопроса и одну задачу, вводит ответ и получает проверку от системы.
+## 8. MVP Definition of Done
+The user enters a topic, sees a list of videos, receives 3 questions and one practice problem, submits an answer, and gets automated verification from the system.
