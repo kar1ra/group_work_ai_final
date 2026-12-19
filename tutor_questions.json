@@ -1,0 +1,162 @@
+{
+  "fAm7TYmaIvs": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, при каких условиях применима центральная предельная теорема (теорема Ляпунова) для суммы случайных величин и какой закон распределения принимает эта сумма в результате.",
+      "В некоторой лотерее случайная величина $Z$ (выигрыш в рублях одного билета) задана законом распределения: $P(Z=0) = 0.4$, $P(Z=10) = 0.5$, $P(Z=50) = 0.1$. Найдите математическое ожидание $M(X)$ и дисперсию $D(X)$ суммарного выигрыша $X$ для партии из $n = 100$ независимо купленных билетов, считая распределение приближенно нормальным согласно теореме Ляпунова.",
+      "Почему в условиях теоремы Ляпунова слагаемые $x_i$ не должны сильно отличаться по своему вкладу в общую сумму $Y$ (например, нельзя складывать стоимость овощей и стоимость самолетов)? Что произойдет с результатами теоремы, если одно из слагаемых будет на несколько порядков больше остальных?"
+    ]
+  },
+  "lmh0DWpw6kE": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, в чем заключается разница между алгебраической и геометрической кратностью собственного значения линейного оператора, и какое условие на эти кратности является необходимым и достаточным для приведения матрицы оператора к диагональному виду?",
+      "Найдите спектр (все собственные значения с учетом их алгебраической кратности) линейного оператора, заданного матрицей A = [[1, 0, -3, -3], [6, 4, 6, 6], [-6, -4, 2, 2], [6, 4, 0, 1]], и запишите соответствующую ему диагональную матрицу D.",
+      "При нахождении базиса из собственных векторов для кратного собственного значения (например, λ = 1 с кратностью 2) в процессе решения системы однородных линейных уравнений получается меньше независимых уравнений, чем переменных. Почему это не является ошибкой, а напротив, подтверждает возможность диагонализации матрицы?"
+    ]
+  },
+  "g0AYI3Kr4hM": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, что такое эйлеров цикл в неориентированном графе и чем он отличается от обычного цикла.",
+      "Дан неориентированный связный граф, состоящий из 4 вершин, соединенных в форме квадрата (цикл $C_4$), и двух диагональных рёбер, образующих полный граф $K_4$. Определите степени всех вершин этого графа и укажите, существует ли в нём эйлеров цикл, обосновав ответ с помощью критерия Эйлера.",
+      "Почему при проверке графа на наличие эйлерова цикла недостаточно просто попытаться вручную построить хотя бы один обход и сделать вывод об отсутствии цикла при неудачной первой попытке, и в чём заключается типичная ошибка при таком подходе?"
+    ]
+  },
+  "jpdIFju7m60": {
+    "language": "ru",
+    "questions": [
+      "Что в линейной алгебре понимают под линейной оболочкой заданного набора векторов и каков геометрический смысл коэффициентов в этой комбинации?",
+      "Найдите размерность линейной оболочки системы векторов в ℝ⁴: v₁ = (1, 2, 0, 1), v₂ = (2, 3, -1, 3), v₃ = (-1, 0, 2, -3), v₄ = (1, 4, -2, 5).",
+      "Почему при поиске базиса линейной оболочки с помощью элементарных преобразований над строками матрицы (метода Гаусса) исходные векторы заменяются на полученные ненулевые строки, хотя сами векторы и полученные строки в общем случае не равны?"
+    ]
+  },
+  "ctl1PWb6Xkg": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, чем принципиально отличается формула Тейлора от ряда Тейлора для одной и той же функции?",
+      "Найдите коэффициент при (x - 1)^3 в формуле Тейлора для функции y = x^3 в окрестности точки x_0 = 1.",
+      "Почему для разложения функции в ряд Тейлора (а не просто в конечную формулу) недостаточно того, чтобы функция была бесконечное число раз дифференцируемой в точке x_0?"
+    ]
+  },
+  "fCfPjm8u89U": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, в чём принципиальное различие между понятиями «инцидентность» и «смежность» в теории графов. Для каких элементов они применяются?",
+      "Дан неориентированный граф с четырьмя вершинами (X1, X2, X3, X4). Вершина X1 соединена рёбрами с X2 и X3; вершина X2 соединена также с X4; а вершина X3 соединена с X4. Чему равна степень вершины X2 и сколько единиц (не считая нулей) будет содержать вся матрица смежности этого графа?",
+      "Как по матрице смежности неориентированного графа сразу определить наличие петли? Почему это свойство отображается именно на главной диагонали матрицы?"
+    ]
+  },
+  "Ow3IM-Ehyhc": {
+    "language": "ru",
+    "questions": [
+      "Своими словами объясните, что представляет собой булева функция (функция алгебры логики) с точки зрения ее области определения и множества значений.",
+      "Задана булева функция от двух переменных f(x1, x2), которая задается таблицей истинности со следующими выходными значениями для наборов (0,0), (0,1), (1,0), (1,1) соответственно: [0, 1, 1, 0]. Какому стандартному логическому оператору соответствует эта функция и чему равен ее результат на наборе (1,1)?",
+      "Почему для доказательства эквивалентности двух произвольных формул алгебры логики достаточно сравнить их таблицы истинности, и в чем заключается типичная ошибка при построении таких таблиц для функций трех и более переменных?"
+    ]
+  },
+  "AHxI7s1QMN8": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, какое главное условие должно выполняться для применения биномиального распределения, и приведите пример из транскрипта, где это условие соблюдается.",
+      "Стрелок делает 4 независимых выстрела по мишени, вероятность попадания при каждом выстреле равна 0.4. Найдите вероятность того, что будет ровно 2 попадания ($m = 2$), используя формулу Бернулли.",
+      "Почему при расчете закона распределения суммы вероятностей всех возможных исходов (например, для 0, 1 и 2 мальчиков в семье с двумя детьми) в сумме должны давать ровно единицу, и как это свойство можно использовать для проверки правильности промежуточных расчетов?"
+    ]
+  },
+  "mYTjFjT156U": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, что означает геометрический смысл определения предела функции при $x \\to +\\infty$ через понятие «коридора» ($\\varepsilon$ и $\\delta$).",
+      "Найдите значение предела функции $\\lim_{x \\to 3} \\frac{x^2 - 9}{x + 1}$, если это возможно путем прямой подстановки, или объясните результат подстановки.",
+      "Почему при вычислении предела $\\lim_{x \\to 0} \\frac{1}{x}$ получается бесконечность, знак которой зависит от стороны стремления к нулю ($+0$ или $-0$), в отличие от пределов на бесконечности?"
+    ]
+  },
+  "rhNlnwEgf38": {
+    "language": "ru",
+    "questions": [
+      "Объясните своими словами, почему при нахождении мощности объединения двух множеств $A \\cup B$ недостаточно просто сложить их мощности $|A| + |B|$, и какую роль здесь играют элементы их пересечения.",
+      "Найдите количество натуральных чисел в отрезке от 1 до 300 включительно, которые не делятся ни на 2, ни на 3, ни на 5.",
+      "Применяя формулу включений-исключений для трех множеств, мы сначала складываем мощности одиночных множеств, затем вычитаем мощности всех попарных пересечений, и в конце снова прибавляем мощность тройного пересечения $A \\cap B \\cap C$. Объясните, почему мы возвращаем (прибавляем) это тройное пересечение на последнем шаге."
+    ]
+  },
+  "3d6DsjIBzJ4": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words why the factorial terms appear in the denominator of the coefficients when constructing a Taylor polynomial.",
+      "Find the second-order Taylor polynomial (quadratic approximation) for the function $f(x) = e^{2x}$ centered at $x = 0$.",
+      "When constructing a Taylor polynomial around an input $x = a$, why must the polynomial be expressed in powers of $(x - a)$ rather than standard powers of $x$ to properly match the derivatives at that point?"
+    ]
+  },
+  "PFDu9oVAE-g": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what an eigenvector and its corresponding eigenvalue represent geometrically during a linear transformation.",
+      "Given a 2x2 matrix with columns (3, 0) and (1, 2), find all its real eigenvalues by setting the determinant of the matrix minus lambda times the identity equal to zero.",
+      "Why must the determinant of the matrix $(A - \\lambda I)$ equal zero in order to find a non-zero eigenvector, and what happens geometrically to the transformation space when this condition is met?"
+    ]
+  },
+  "AXH9Xm6Rbfc": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what a partial derivative represents geometrically when dealing with a function of two variables, $f(x,y)$, compared to a standard single-variable derivative.",
+      "Given the function $f(x, y) = 3x^2y + y^3$, compute the exact gradient vector $\\nabla f(x, y)$ at the point $(1, 2)$.",
+      "When computing the partial derivative with respect to $x$ for a multivariable function, why do we treat the variable $y$ as a constant instead of setting it to zero, and what fundamental assumption about the surface $f(x,y)$ justifies this rule?"
+    ]
+  },
+  "2bD80pSg_mg": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words the fundamental difference in graph traversal focus between an Eulerian path and a Hamiltonian path.",
+      "Consider a connected undirected graph with vertices A, B, C, and D, where the degrees of the vertices are: deg(A) = 3, deg(B) = 3, deg(C) = 2, and deg(D) = 2. Determine whether this graph contains an Eulerian path and whether it contains an Eulerian circuit, and justify your answer based on the vertex degrees.",
+      "Why can checking for the existence of a Hamiltonian path or circuit sometimes be significantly more challenging than checking for an Eulerian path or circuit in the same graph?"
+    ]
+  },
+  "EPJf4owqwdA": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what the complement law in Boolean algebra represents, using the concept of logic gates.",
+      "Evaluate the Boolean expression $1 + (0 \\cdot A) + (A + A)$ given that $A = 0$, adhering strictly to the rules of Boolean addition and multiplication.",
+      "Why does Boolean algebra feature the idempotency property ($A + A = A$ and $A \\cdot A = A$), which has no direct counterpart in standard base-10 arithmetic, and what is the underlying logical reason based on truth tables?"
+    ]
+  },
+  "lWAdPyvm400": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words the fundamental mathematical difference between independent and dependent events in the context of sequential probability, specifically regarding how the sample space is affected.",
+      "A bag contains 5 red marbles, 4 blue marbles, and 3 green marbles (12 marbles in total). Calculate the exact probability of drawing a blue marble on the first draw and a red marble on the second draw without replacement. Express your answer as a simplified fraction.",
+      "When calculating the probability of drawing two green marbles without replacement from a bag initially containing 6 green marbles and 19 other marbles (25 total), why must both the numerator and the denominator of the second fraction decrease by 1, rather than only the denominator?"
+    ]
+  },
+  "Ip3X9LOh2dk": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what the determinant of a linear transformation represents geometrically in 2D and 3D spaces, without mentioning formulas or computation.",
+      "Consider a 2D linear transformation represented by a matrix whose columns are $\\begin{bmatrix} 4 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ -2.5 \\end{bmatrix}$. Determine the exact numerical value of the determinant for this transformation and state the factor by which the area of any region is scaled, as well as whether the orientation is preserved or inverted.",
+      "Why does a negative determinant naturally arise when a 2D linear transformation 'flips' space over, and how does the concept of continuous motion (such as moving $\\hat{\\imath}$ closer to $\\hat{\\jmath}$) bridge positive scaling factors, a determinant of zero, and negative values?"
+    ]
+  },
+  "0wefqjpQyKM": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words how the strategy for choosing a convergence test for a given series differs between terms with factorials and terms with a variable raised to the power of n (such as $r^n$).",
+      "Consider the series $\\sum_{n=1}^{\\infty} \\frac{2^{n+1}}{5^{n-1}}$. Manipulate the general term algebraically to express it in the standard geometric form $a \\cdot r^n$, and determine whether the series converges or diverges by finding its common ratio $r$.",
+      "When testing a series for convergence using the Alternating Series Test, why is checking that the sequence of absolute terms goes to zero ($ \\lim_{n\\to\\infty} b_n = 0 $) and is positive insufficient by itself, and what specific additional property of the sequence is strictly required for the test to be valid?"
+    ]
+  },
+  "k7RM-ot2NWY": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what basis vectors represent in a coordinate system, and how the coordinates of a vector relate to them.",
+      "Given two two-dimensional vectors $\\mathbf{v}_1 = \\begin{bmatrix} 2 \\\\ 4 \\end{bmatrix}$ and $\\mathbf{v}_2 = \\begin{bmatrix} -1 \\\\ 2 \\end{bmatrix}$, determine whether the vector $\\mathbf{u} = \\begin{bmatrix} 3 \\\\ 6 \\end{bmatrix}$ lies within their span, and explicitly compute the scalars $c_1$ and $c_2$ such that $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 = \\mathbf{u}$ if they exist.",
+      "Why do two non-zero vectors in 2D space fail to span the entire two-dimensional plane if they are collinear (line up), and what does this imply about their linear independence?"
+    ]
+  },
+  "WTLl03D4TNA": {
+    "language": "en",
+    "questions": [
+      "Explain in your own words what matrix diagonalization accomplishes and how the component matrices D and X are constructed from the eigenvalues and eigenvectors of a matrix A.",
+      "Consider a 2x2 matrix A with eigenvalues $\\lambda_1 = 1$ and $\\lambda_2 = 2$, and corresponding eigenvectors $x_1 = \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix}$ and $x_2 = \\begin{pmatrix} -4/5 \\\\ 1 \\end{pmatrix}$. Explicitly compute the matrices $D$, $X$, and $X^{-1}$, and verify the factorization $A = XDX^{-1}$ for the vector $v = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ by showing that $AX = XD$.",
+      "Why is the condition of having a full set of linearly independent eigenvectors strictly necessary for the diagonalization of a matrix with duplicate eigenvalues, and what specific failure occurs in constructing matrix X if this condition is violated?"
+    ]
+  }
+}
