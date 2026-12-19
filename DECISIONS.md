@@ -51,3 +51,37 @@
 ## D8. Process mistakes (not code)
 - Placeholder IDs (`ВСТАВЬ_ID_ВИДЕО`) were left in test scripts and caused
   `VideoUnavailable` errors. Lesson: read error messages for the actual input value.
+
+## D9. Transcript collection blocked by YouTube mid-batch (2026-12-19)
+
+- **Context:** To compare Tutor Agent questions with plain ChatGPT questions,
+  `collect.py` processed 20 dataset videos (10 ru, 10 en).
+- **Problem:** The first 8 videos succeeded, then every video failed with
+  "Could not retrieve a transcript". The failures were mostly English videos,
+  which first suggested a language problem.
+- **Misleading diagnostic:** `diag.py` (listing subtitle languages) succeeded
+  for failed videos. Listing and downloading are different requests, so the
+  diagnostic did not test the operation that was failing.
+- **Confirmed cause:** After printing the real exception type, the error was
+  `IpBlocked`: YouTube temporarily blocked our IP after rapid requests.
+  The first code version also downloaded each transcript twice per video
+  and waited only 4 s between videos.
+- **Agent mistake:** The AI assistant first advised retries with pauses
+  (3 attempts, 30 s). Retrying while blocked does not help. We noticed
+  because every retry printed `IpBlocked`.
+- **Fix:**
+  1. Transcript caching (`@lru_cache`) so each video is downloaded once.
+  2. 15 s pause between videos.
+  3. Progress saved after every video; finished videos are skipped on re-run.
+  4. Exception type printed instead of a truncated message.
+    5. Stopping the script (Ctrl+C) and switching to a different network
+     (the IP block was tied to the original connection). On the new network
+     the same script ran without blocks.
+- **Result:** 20/20 videos collected after switching networks. Waiting alone was
+  not tested, so we do not know how long the block would have lasted.
+  One video had a one-off `TypeError` on the first attempt and passed on the second.
+- **Lessons:** A diagnostic must test the same operation that fails; batch jobs
+  against external services need caching, pauses and resumability from the
+  start; `youtube-transcript-api` is unofficial and can be blocked, especially
+  from cloud servers (relevant for deployment). Changing the network (e.g. a mobile hotspot) lifts an IP block immediately;
+    retrying on the same IP does not.
