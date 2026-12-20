@@ -1,0 +1,11 @@
+PS C:\Users\khwra\OneDrive\Рабочий стол\экзамен по ии\ai-tutor> python analyze.py
+group            n  relevance   depth  error %
+chatgpt         60       3.35    2.72      0.0
+chatgpt-en      30       3.20    2.90      0.0
+chatgpt-ru      30       3.50    2.53      0.0
+tutor           60       3.62    4.02      0.0
+tutor-en        30       3.53    4.03      0.0
+tutor-ru        30       3.70    4.00      0.0
+Оценено: 120 из 120 вопросов в key.csv
+Без оценки или не распознаны (q_id): []
+PS C:\Users\khwra\OneDrive\Рабочий стол\экзамен по ии\ai-tutor> 
