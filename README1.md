@@ -1,0 +1,45 @@
+# BrainPath — AI Tutor for YouTube Lectures
+
+BrainPath turns passive YouTube watching (math & IT lectures) into active learning. Given a topic and a video, it extracts key concepts, generates multi-level reflection questions, creates a concise summary and quick-answer chips, provides an interactive math tutor chat, and generates math tasks whose answers are verified by SymPy instead of an LLM.
+
+- **Live frontend (Lovable):** https://pixel-perfect-replay-29247.lovable.app
+- **Frontend source mirror:** `frontend/`
+- **Backend:** FastAPI (Python) running locally on `http://127.0.0.1:8000`
+
+## Setup (Clean Machine, Windows PowerShell)
+
+1. Clone the repository and open PowerShell in its root folder.
+2. Create and activate a virtual environment, then install dependencies:
+   powershell
+   python -m venv venv
+   .\venv\Scripts\python.exe -m pip install -r requirements.txt
+   
+3. Copy `.env.example` to `.env` and add your Gemini API key:
+   text
+   GEMINI_API_KEY=your_key_here
+   
+4. Start the backend server:
+   powershell
+   .\venv\Scripts\python.exe -m uvicorn main:app --reload
+   
+   Keep this PowerShell window open while using the app.
+5. Open https://pixel-perfect-replay-29247.lovable.app, turn **off** **Demo mode** in the top-right corner, and click **Allow** if the browser asks for Local Network Access to `127.0.0.1:8000`.
+
+## Evaluation Pipeline
+- `collect.py` — downloads transcripts for 20 dataset videos (10 RU, 10 EN) with caching, pauses, and resume support.
+- `build_sheet.py` — shuffles Tutor Agent and plain ChatGPT questions into `rating_sheet.csv` and hides the source mapping in `key.csv`.
+- `analyze.py` — computes relevance, depth, and math error rate (saved in `results.txt`).
+- `errors.md` — full log of errors found in model output and in the AI assistant's advice.
+
+## Key Libraries & Services
+- `fastapi`, `uvicorn` — backend API server
+- `google-genai` — Gemini API client
+- `youtube-transcript-api` — YouTube subtitle extraction
+- `sympy` — symbolic math verification for ground-truth answers
+- `python-dotenv` — environment variable loading
+- React / TypeScript (Lovable) — frontend UI
+
+## Team
+- **Rabina** — Frontend & UX (Lovable)
+- **Zhansulu** — Backend & Agent Architecture (FastAPI, YouTube transcript pipeline, evaluation scripts)
+- **Karina** — Frontend integration & repository setup, math/evaluation verification, live testing & documentation
