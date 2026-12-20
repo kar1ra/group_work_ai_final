@@ -1,11 +1,26 @@
-# Frontend (BrainPath)
+# Pixel Perfect Replay
 
-The frontend for BrainPath is built and hosted with Lovable:
-**Live URL:** https://pixel-perfect-replay-29247.lovable.app
+Implement exactly the screenshot and nothing else
 
-Due to Lovable workspace export restrictions on the free plan, this folder mirrors the key integration files (`api.ts`, `catalog.ts`, `index.tsx`, `providers.tsx`, `package.json`) connecting the UI to the local FastAPI backend (`http://127.0.0.1:8000`).
+This project was built with [Lovable](https://lovable.dev).
 
-## How to run with the backend
-1. Start the backend server from the repository root:
-   ```powershell
-   .\venv\Scripts\python.exe -m uvicorn main:app --reload
+**Live app**: https://pixel-perfect-replay-29247.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fb597d9b-4923-43ee-8c91-b4f842db6e38).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
+npm run dev
+```
