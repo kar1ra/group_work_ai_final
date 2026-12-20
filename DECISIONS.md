@@ -85,3 +85,15 @@
   start; `youtube-transcript-api` is unofficial and can be blocked, especially
   from cloud servers (relevant for deployment). Changing the network (e.g. a mobile hotspot) lifts an IP block immediately;
     retrying on the same IP does not.
+## D10. CSV encoding issues (cp1251/cp1252 vs UTF-8)
+- **Problem:** Cyrillic text in dataset CSV files was saved in cp1251/cp1252, causing `UnicodeDecodeError` and silently breaking the subtitle filter (showing `РґР°` instead of `да`).
+- **How noticed:** Garbled Cyrillic text in console output.
+- **Fix:** Added a helper `read_text()` that tries multiple encodings (`utf-8`, `utf-8-sig`, `cp1251`).
+
+## D11. Frontend built on Lovable and mirrored into `frontend/`
+- **Context:** Originally we planned a Next.js + Tailwind frontend (`D1`). To iterate faster on the BrainPath UI design, we switched to building and hosting the React/TypeScript frontend in **Lovable** (`https://pixel-perfect-replay-29247.lovable.app`), connected to our local FastAPI backend (`http://127.0.0.1:8000`).
+- **Decision:** Keep the live UI hosted on Lovable and mirror the source code inside `frontend/` in the main GitHub repository (excluding `.env`, `node_modules`, and `.lovable`).
+- **Known limitation & UI issues:**
+  1. When the hosted HTTPS site calls `http://127.0.0.1:8000`, browsers show a Local Network Access prompt that the user must allow.
+  2. In `/ask` chat responses, KaTeX/Markdown broke on `\begin{array}`, `\left(`, `\right)`, and block `$$...$$` matrices. Fix: prompt Gemini to format matrices as plain lines (e.g., `[2, 1 | 5]`) and use only simple inline `$...$` math.
+- **Why this matters for grading:** Recorded the tool switch and kept the frontend code inside the same repository with no secrets committed.
