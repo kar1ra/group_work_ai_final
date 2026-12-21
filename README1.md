@@ -46,3 +46,5 @@ BrainPath turns passive YouTube watching (math & IT lectures) into active learni
 - **Karina** built the ChatGPT baseline (asked ChatGPT for questions on the same videos and collected them into a question dataset), rated the questions in the blind evaluation, wrote the final report (REFLECTION.md) and the presentation, tested the product, and checked the final repository.
 
 All AI-assisted work was reviewed and tested by the team; see REFLECTION.md and errors.md.
+## Results
+Blind rating of 120 questions (60 Tutor, 60 ChatGPT): Tutor depth 4.02 vs 2.72, relevance 3.62 vs 3.35, math error 1.7% vs 0.0% (ChatGPT's math was barely tested). Limitations: one rater, 20 videos. Details in REFLECTION.md and results.txt.
