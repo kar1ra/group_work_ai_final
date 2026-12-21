@@ -39,7 +39,10 @@ BrainPath turns passive YouTube watching (math & IT lectures) into active learni
 - `python-dotenv` — environment variable loading
 - React / TypeScript (Lovable) — frontend UI
 
-## Team
-- **Rabina** — Frontend & UX (Lovable)
-- **Zhansulu** — Backend & Agent Architecture (FastAPI, YouTube transcript pipeline, evaluation scripts)
-- **Karina** — Frontend integration & repository setup, math/evaluation verification, live testing & documentation
+## Team and contributions
+
+- **Rabina** built the FastAPI backend and the agents (context, tutor, assessment, chips, ask, summary, search, SymPy answer check), the evaluation scripts (collect.py, build_sheet.py, analyze.py), and most of the frontend (Lovable / React): screens, design, RU/EN/KZ interface, connection to the API. She also ran the backend/frontend integration and live testing.
+- **Zhansulu** collected the video dataset (topics, video selection, subtitle check), built part of the frontend, and in the final stage completed and polished the website. She also updated AGENTS.md.
+- **Karina** built the ChatGPT baseline (asked ChatGPT for questions on the same videos and collected them into a question dataset), rated the questions in the blind evaluation, wrote the final report (REFLECTION.md) and the presentation, tested the product, and checked the final repository.
+
+All AI-assisted work was reviewed and tested by the team; see REFLECTION.md and errors.md.
