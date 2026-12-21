@@ -57,7 +57,7 @@ The `/check` endpoint also returned:
 
 ### Product Output
 
-- **12 issues** were logged in AI-generated product output.
+- **13 issues** were logged in AI-generated product output.
 - Of the 120 rated questions, **1 had a real mathematical error**: question 109 in Tutor.
 - This represents **1.7% overall**, or **3.3% within the Russian Tutor group**.
 - Two additional questions were poorly stated but still solvable.
@@ -65,7 +65,7 @@ The `/check` endpoint also returned:
 
 ### Assistant Advice and Code
 
-- **9 issues** were identified in the assistant's advice or generated code.
+- **10 issues** were identified in the assistant's advice or generated code.
 - Every issue was discovered by running the code and reading the resulting errors, rather than relying on the assistant's claims.
 
 ### Main Lessons
