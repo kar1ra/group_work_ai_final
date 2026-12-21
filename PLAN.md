@@ -28,7 +28,7 @@ Video selection → [Context Agent] → key concepts, complex parts
 | Tutor Agent | Generates questions, answers student queries | LLM (Gemini) |
 | Assessment Agent | Generates problems, verifies answers via code | LLM + SymPy |
 | Backend | Combines agents into an API | FastAPI (Python) |
-| Frontend | BrainPath-style interface | Next.js + Tailwind |
+| Frontend | BrainPath-style interface | React/TypeScript on Lovable (see D11)|
 
 **Key Design Decision:** The LLM creates the problem and writes the answer as a symbolic expression, while SymPy performs the actual calculation. The ground-truth answer is stored on the server.
 
