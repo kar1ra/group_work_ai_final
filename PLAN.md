@@ -100,3 +100,9 @@ Video selection → [Context Agent] → key concepts, complex parts
 
 ## 8. MVP Definition of Done
 The user enters a topic, sees a list of videos, receives 3 questions and one practice problem, submits an answer, and gets automated verification from the system.
+
+## Final Status (Code Freeze)
+- **MVP pipeline — Completed:** FastAPI backend (`main.py`) with 8 working endpoints (`/search`, `/context`, `/questions`, `/summary`, `/chips`, `/task`, `/check`, `/ask`), Gemini API integration, YouTube transcript extraction with caching/resumability, and SymPy math verification.
+- **Frontend — Completed:** React/TypeScript UI built and hosted on Lovable (`https://pixel-perfect-replay-29247.lovable.app`) and mirrored inside `frontend/` (without `.env`, `node_modules`, or `.lovable`).
+- **Evaluation — Completed:** 20 videos (10 RU, 10 EN), 120 blind-rated questions (`rating_sheet.csv`, `key.csv`, `results.txt`), and full error log (`errors.md`).
+- **Known scope limitation:** Live AI mode connects the hosted Lovable UI to the locally running FastAPI server (`http://127.0.0.1:8000`); without the local backend running, the site falls back to Demo mode.
