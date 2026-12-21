@@ -96,4 +96,3 @@
 - **Known limitation & UI issues:**
   1. When the hosted HTTPS site calls `http://127.0.0.1:8000`, browsers show a Local Network Access prompt that the user must allow.
   2. In `/ask` chat responses, KaTeX/Markdown broke on `\begin{array}`, `\left(`, `\right)`, and block `$$...$$` matrices. Fix: prompt Gemini to format matrices as plain lines (e.g., `[2, 1 | 5]`) and use only simple inline `$...$` math.
-- **Why this matters for grading:** Recorded the tool switch and kept the frontend code inside the same repository with no secrets committed.
