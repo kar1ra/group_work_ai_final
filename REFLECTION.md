@@ -6,7 +6,7 @@ From the start, we used AI tools for the repetitive scaffolding and scripts so w
 
 The AI agents wrote the FastAPI server and the initial endpoints (`/context`, `/questions`, `/task`, `/check`), plus `/chips`, `/ask`, and `/summary` later on. They also drafted the first system prompts for the Context, Tutor, and Assessment agents, wrote our evaluation scripts (`collect.py`, `build_sheet.py`, and `analyze.py`), built a React UI draft in Lovable styled after BrainPath (dark blue-grey buttons, light blue background, white cards), and gave us rough templates for `AGENTS.md`, `DECISIONS.md`, and this reflection, which we then edited to match what actually happened.
 
-On our side, we chose the idea and the architecture (Next.js + FastAPI instead of Streamlit so it would fit the BrainPath design), set up our API keys in `.env`, ran every script locally, put together the 43-video dataset, rated all 120 questions by hand in a blind setup, checked the outputs ourselves, and decided how to fix things whenever something broke.
+On our side, we chose the idea and the architecture (React/TypeScript on Lovable (see D11) instead of Streamlit so it would fit the BrainPath design), set up our API keys in `.env`, ran every script locally, put together the 43-video dataset, rated all 120 questions by hand in a blind setup, checked the outputs ourselves, and decided how to fix things whenever something broke.
 
 ## 2. Where the agent failed
 
