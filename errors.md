@@ -30,6 +30,8 @@ B. Errors in the assistant's advice and generated code (the process)
 19	Pasted code blocks for /chips, /ask, /summary were not added to main.py	/docs showed only 4 endpoints	Looked at /docs	Pasted the block with imports, /docs now shows 7 endpoints
 20	Cyrillic CSVs saved in cp1251/cp1252	Corrupted text, UnicodeDecodeError, filter silently broken	Garbled text in output	read_text() tries several encodings (D10)
 21	Lovable built "video ID → questions" instead of "topic → video → notes → questions"	Wrong user flow	Opened the site	Rewrote the prompt with the flow and screens
+| 22 | Tutor (/questions) | Generated a Gaussian elimination matrix `[0, 0, 1, 3 \| 5]` for variables `x1, x2, x3`, then asked about `x4 = 2` (non-existent variable) | Wrong variable reference | Human, testing on live frontend | Logged; prompt must require checking variable count before generating questions |
+| 23 | Frontend + `/ask` | KaTeX/Markdown rendering broke on `\begin{array}`, `\left(`, `\right)` and block `$$...$$` matrices | Formatting / render bug | Human, testing live chat | Instruct Gemini to output matrices as plain lines (`[2, 1 \| 5]`) and use inline `$...$` only |
 Summary
 Product output: 12 issues logged. Of the 120 rated questions, 1 had a real math error (question 109, Tutor: 1.7%, or 3.3% inside the Russian Tutor group). Two more questions were poorly stated but solvable. The other issues are text-quality problems in /summary, /chips and /ask, found on one video.
 Process: 9 issues in the assistant's advice or code; every one was found by running the code and reading the error, not by trusting the assistant.
