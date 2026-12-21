@@ -36,9 +36,9 @@ Video selection → [Context Agent] → key concepts, complex parts
 
 | Who | Area | Deliverable |
 |---|---|---|
-| Karina | Backend & Agents | API with `/search`, `/context`, `/questions`, `/task`, `/check` endpoints |
-| Rabina | Frontend | UI: search, video player, questions, quiz/problem, XP |
-| Zhansulu | Evaluation & Math | Dataset, evaluation scripts, metrics table, error analysis |
+| Rabina | Backend and frontend | FastAPI agents, SymPy check, evaluation scripts, Lovable/React UI, API connection |
+| Zhansulu | Dataset and frontend | 43-video dataset (topics, video selection), part of the UI, final completion of the website |
+| Karina | Evaluation, QA, report | ChatGPT baseline questions, blind rating, reflection, presentation, testing, final repository check |
 
 ## 4. Stages
 
